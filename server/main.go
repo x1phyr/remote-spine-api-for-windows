@@ -60,7 +60,7 @@ func main() {
 	}
 
 	mux := http.NewServeMux()
-	mux.HandleFunc("/spine", handleSpine)
+	mux.HandleFunc("/spine-json-2-skel", handleSpine)
 
 	addr := fmt.Sprintf(":%d", config.Port)
 	log.Printf("Spine API 服务已启动: http://localhost:%d/", config.Port)
@@ -68,9 +68,9 @@ func main() {
 	log.Printf("导出配置: %s", config.ExportSettingPath)
 	log.Printf("临时目录: %s", config.TempDir)
 	log.Println()
-	log.Println("使用方式: POST /spine 上传 Spine JSON，返回 .skel 二进制文件")
+	log.Println("使用方式: POST /spine-json-2-skel 上传 Spine JSON，返回 .skel 二进制文件")
 	log.Printf("命令格式: spine -i <input.json> -o <outputDir> -e <setting.export.json>")
-	log.Printf("示例: curl -X POST http://localhost:%d/spine -H \"Content-Type: application/json\" -d @your-spine.json -o output.skel", config.Port)
+	log.Printf("示例: curl -X POST http://localhost:%d/spine-json-2-skel -H \"Content-Type: application/json\" -d @your-spine.json -o output.skel", config.Port)
 
 	if err := http.ListenAndServe(addr, mux); err != nil {
 		log.Fatalf("服务启动失败: %v", err)
@@ -85,7 +85,7 @@ func sendJSON(w http.ResponseWriter, statusCode int, data any) {
 
 func handleSpine(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		sendJSON(w, http.StatusMethodNotAllowed, map[string]string{"error": "仅支持 POST /spine"})
+		sendJSON(w, http.StatusMethodNotAllowed, map[string]string{"error": "仅支持 POST /spine-json-2-skel"})
 		return
 	}
 

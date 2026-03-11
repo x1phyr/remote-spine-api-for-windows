@@ -140,7 +140,7 @@ function findJsonFiles(dir: string): string[] {
 
 function postToServer(body: Buffer, options: ConvertOptions): Promise<Buffer> {
   return new Promise((resolve, reject) => {
-    const url = new URL('/spine', options.serverUrl);
+    const url = new URL('/spine-json-2-skel', options.serverUrl);
     const isHttps = url.protocol === 'https:';
     if (isHttps) {
       reject(new Error('暂不支持 HTTPS'));
