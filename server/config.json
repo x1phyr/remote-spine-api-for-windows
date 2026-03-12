@@ -1,6 +1,6 @@
 {
     "spineAppPath": "D:\\downloads\\Spine3.8.75修正优化版\\spine.exe",
-    "exportSettingPath": "D:\\work\\beefun\\spine_test\\fountain_9skin15_json\\setting.export.json",
+    "exportSettingPath": "./setting.export.json",
     "port": 22222,
     "tempDir": "./tmp"
 }
